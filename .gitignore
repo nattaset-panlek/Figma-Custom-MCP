@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.work/
+.cursor/
+.mcp.json
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+# local usage data written by the plugin tools
+src/cursor_mcp_plugin/usage-agents.json
+src/cursor_mcp_plugin/usage-stats.json
+# design exports / archives
+*.png
+*.jpg
+*.jpeg
+*.zip
+*.rar

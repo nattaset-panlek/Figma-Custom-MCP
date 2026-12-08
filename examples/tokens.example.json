@@ -1,0 +1,15 @@
+{
+  "_note": "Example design tokens. Copy this file, change the values to your own brand, and pass it to build-card.example.mjs. Nothing in the tools depends on these values.",
+  "font": "Inter",
+  "color": {
+    "surface": "#ffffff",
+    "border": "#e2e4e9",
+    "text": "#1a1c21",
+    "muted": "#6b7080",
+    "accent": "#3366ff",
+    "onAccent": "#ffffff"
+  },
+  "radius": { "card": 16, "button": 10 },
+  "space": { "pad": 24, "gap": 12 },
+  "size": { "title": 22, "body": 15, "button": 15 }
+}

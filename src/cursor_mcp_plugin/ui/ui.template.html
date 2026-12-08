@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Cursor MCP Plugin</title>
+    <style>
+<!--@inline ui/ui.css-->
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="header-text">
+          <h1>Talk To Figma MCP Plugin</h1>
+          <p>Connect Figma to Cursor AI using MCP</p>
+        </div>
+      </div>
+
+      <div id="agent-bar" class="agent-bar idle" title="What the AI agent is doing in this file">Idle - safe to edit</div>
+
+      <div class="tabs">
+        <div id="tab-connection" class="tab active">Connection</div>
+        <div id="tab-agent" class="tab">Agent</div>
+        <div id="tab-tools" class="tab">Tools</div>
+        <div id="tab-about" class="tab">About</div>
+      </div>
+
+      <div id="content-connection" class="tab-content active">
+        <div class="section">
+          <div style="margin-bottom: 16px">
+            <button id="btn-connect" class="primary" style="width: 100%">
+              Connect
+            </button>
+          </div>
+
+          <div id="port-container">
+            <label for="port">WebSocket Server Port</label>
+            <input
+              type="number"
+              id="port"
+              placeholder="3055"
+              value="3055"
+              min="1024"
+              max="65535"
+            />
+          </div>
+        </div>
+
+        <div id="connection-status" class="status disconnected">
+          Not connected to Cursor MCP server
+        </div>
+
+        <div id="mcp-config" class="section hidden">
+          <h2>MCP Configuration</h2>
+          <p>
+            Copy this configuration to your <code>mcp.json</code> file in
+            Cursor:
+          </p>
+          <textarea
+            id="mcp-json"
+            rows="5"
+            readonly
+            style="
+              width: 100%;
+              background: #2d2d2d;
+              color: #e0e0e0;
+              padding: 12px;
+              border: 1px solid #444444;
+              border-radius: 4px;
+              font-family: monospace;
+              margin-bottom: 8px;
+            "
+          ></textarea>
+          <button id="btn-copy" class="secondary">Copy to Clipboard</button>
+        </div>
+
+        <!-- Add Progress Bar Section -->
+        <div id="progress-container" class="section hidden">
+          <h2>Operation Progress</h2>
+          <div id="progress-message">No operation in progress</div>
+          <div
+            style="
+              width: 100%;
+              background-color: #444;
+              border-radius: 4px;
+              margin-top: 8px;
+            "
+          >
+            <div
+              id="progress-bar"
+              style="
+                width: 0%;
+                height: 8px;
+                background-color: #18a0fb;
+                border-radius: 4px;
+                transition: width 0.3s;
+              "
+            ></div>
+          </div>
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              margin-top: 4px;
+              font-size: 12px;
+            "
+          >
+            <div id="progress-status">Not started</div>
+            <div id="progress-percentage">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="content-tools" class="tab-content">
+        <div class="section">
+          <h2>Selected</h2>
+          <pre id="sel-text" style="white-space: pre-wrap; word-break: break-all; font-size: 11px; max-height: 180px; overflow: auto; margin: 0 0 8px; padding: 8px; border-radius: 4px; background: rgba(127,127,127,0.12)">Nothing selected</pre>
+          <div style="display: flex; gap: 8px">
+            <button id="btn-copy-sel" class="primary" style="flex: 1">Copy for AI</button>
+            <button id="btn-copy-ids" class="secondary">Copy IDs</button>
+            <button id="btn-copy-json" class="secondary">JSON</button>
+          </div>
+          <div id="sel-status" class="status info hidden"></div>
+        </div>
+
+        <div class="section">
+          <h2>Go to node</h2>
+          <label for="goto-input">Node ID or Figma link</label>
+          <input type="text" id="goto-input" placeholder="12:345  or  12-345  or  figma.com/...node-id=12-345" />
+          <div style="display: flex; gap: 8px; margin-top: 8px">
+            <button id="btn-goto" class="primary" style="flex: 1">Go to</button>
+            <button id="btn-goto-paste" class="secondary">Paste</button>
+          </div>
+          <div id="goto-status" class="status info hidden"></div>
+        </div>
+      </div>
+
+      <div id="content-agent" class="tab-content">
+        <div class="section">
+          <h2>Agent activity</h2>
+          <div id="agent-task" class="agent-task">No agent task</div>
+          <div class="agent-meta"><span id="agent-count">0 commands</span><span id="agent-last">-</span></div>
+          <ol id="agent-log" class="agent-log"></ol>
+          <button id="btn-agent-clear" class="secondary">Clear log</button>
+        </div>
+      </div>
+
+      <div id="content-about" class="tab-content">
+        <div class="section">
+          <h2>About Talk To Figma Plugin</h2>
+          <p>
+            This plugin allows Cursor AI to communicate with Figma, enabling
+            AI-assisted design operations.
+            <a
+              class="link"
+              onclick="window.open(`https://github.com/grab/cursor-talk-to-figma-mcp`, '_blank')"
+              >Github</a
+            >
+          </p>
+          <p>Version: 1.1.0</p>
+
+          <h2>How to Use</h2>
+          <ol>
+            <li>Make sure the MCP server is running in Cursor</li>
+            <li>Connect to the server using the port number (default: 3055)</li>
+            <li>Once connected, you can interact with Figma through Cursor</li>
+          </ol>
+          <p style="font-size: 11px; color: #888; margin-top: 16px;">
+            Anonymous usage analytics (plugin opens, command names, success/error) are sent to Google Analytics to help improve the plugin. No file content or personal data is collected.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+<!--@inline ui/ui.js-->
+    </script>
+  </body>
+</html>
